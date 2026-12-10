@@ -436,6 +436,12 @@
       h(SinceSnapshot, { f, now }),
       h('div', { className: 'psd-statline' }, [['Subjects', st.subjects], ['Sessions', st.sessions], ['Acquisitions', st.acquisitions], ['Acquisition files', st.acquisition_files], ['Analyses', st.analyses], ['Jobs', st.jobs]]
         .map(([k, v]) => h('div', { key: k }, h('b', null, fmtNum(v)), h('span', null, k))), h(SrcMark, { src: 'live' })),
+      // X4 (0.5.2): open the other apps on this project at the matching view, instead of their front page.
+      window.FWAPPS ? h('div', { className: 'psd-openin', style: { display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' } },
+        h(Typography, { variant: 'p4', color: 'muted' }, 'Open in'),
+        h(Button, { size: 'small', variant: 'outlined', color: 'secondary', endIcon: 'open', onClick: () => FWAPPS.open('subject', { filt: d.missing_total ? 'attn' : 'all', projectId: f.project._id }, { projectId: f.project._id }) }, d.missing_total ? 'Subject View · Incomplete' : 'Subject View'),
+        t.used ? h(Button, { size: 'small', variant: 'outlined', color: 'secondary', endIcon: 'open', onClick: () => FWAPPS.open('tasks', { hash: `#/${t.overdue_total ? 'readers' : 'overview'}?project=${f.project._id}` }, { projectId: f.project._id }) }, t.overdue_total ? 'Task Admin · Readers' : 'Task Admin') : null,
+        h(Button, { size: 'small', variant: 'outlined', color: 'secondary', endIcon: 'open', onClick: () => FWAPPS.open('gears', { hash: `#/project/suggestions?project=${f.project._id}` }, { projectId: f.project._id }) }, 'Gear Discovery · Suggestions')) : null,
       h('div', { className: 'psd-lenses' },
         h(LensCard, { lens: 'data', health: a.data.health, active: persona === 'data', onOpen: () => setTab('data'), metrics: [
           ['Template complete', fmtPct(a.data.share), a.data.health === 'act' ? 'act' : null], ['Missing required data', fmtNum(d.missing_total)], ['Uploaded, 7 d', fmtNum(d.recent)], ['Last upload', fmtAgo(d.last, now)]] }),

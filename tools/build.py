@@ -3,7 +3,7 @@
 import datetime, json, pathlib, subprocess
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 S = ROOT / 'src'
-VERSION = '0.5.1'
+VERSION = '0.5.2'
 
 def commit():
     try:
