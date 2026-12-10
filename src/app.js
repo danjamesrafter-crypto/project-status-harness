@@ -735,7 +735,7 @@
         apply(ext) { const d = document.documentElement; d.classList.add('fw-embedded'); if (this.hideHostClose) d.classList.add('fw-own-close');
           if (this.fullWidth && ext && typeof ext.updateViewport === 'function') { try { ext.updateViewport({ width: '100vw' }); } catch (e) { console.warn('updateViewport failed', e); } } } };
       const ext = await Promise.race([
-        window.Flywheel.initExtension(FW_CHROME.initOptions({ scope: 'ReadWrite' })),
+        window.Flywheel.initExtension(FW_CHROME.initOptions({ scope: 'ReadWrite', validateOrigin: o => /^https:\/\/[a-z0-9.-]+\.flywheel\.io$/.test(o) })),
         new Promise((_, rej) => setTimeout(() => rej(new Error('No answer from Flywheel within 15 s')), 15000)),
       ]);
       FW_CHROME.apply(ext);
